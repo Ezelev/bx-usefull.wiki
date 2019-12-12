@@ -62,3 +62,18 @@ function getSectionIdByCode($sSectionCode,  $bRefreshCache = false)
     return $iReturnId;
 }
 ```
+
+### Get elements count per section
+```php
+function getElementsCountPerSection($iblockId){
+	CModule::IncludeModule("iblock");
+	$arFilter = Array('IBLOCK_ID'=>$iblockId, 'GLOBAL_ACTIVE'=>'Y','CNT_ACTIVE'=>true);
+	$sectList = CIBlockSection::GetList(Array($by=>$order), $arFilter, true);
+	$sections = [];
+	while($ar_result = $sectList->GetNext())
+	{
+		$sections[$ar_result["CODE"]] = ["elements" => $ar_result['ELEMENT_CNT']];
+	}
+	return ($sections);
+}
+```
