@@ -77,3 +77,30 @@ function getElementsCountPerSection($iblockId){
 	return ($sections);
 }
 ```
+```php
+    /**
+     * Регистрирует файл в битриксе и отправляет письмо с аттачем
+     *
+     * @param $emailTemplate
+     * @param $arEventFields
+     * @param $filename
+     */
+    public static function SaveAndSend($emailTemplate, $arEventFields, $filename, $siteId = "s1") {
+        $fileId = CFile::SaveFile(
+            array(
+                "name" => "data.txt",
+                "tmp_name" => $filename,
+                "old_file" => "0",
+                "del" => "N",
+                "MODULE_ID" => "",
+                "description" => "",
+            ),
+            'mails',
+            false,    // ForceMD5
+            false     // SkipExt
+        );
+        // CEvent::SendImmediate($emailTemplate, 's1', $arEventFields, $Duplicate = "N", '', [$fileId]);
+		CEvent::Send($emailTemplate, $siteId, $arEventFields, $Duplicate = "N", '', [$fileId]);
+        // unlink($filename);
+    }
+```
