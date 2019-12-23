@@ -104,3 +104,17 @@ function getElementsCountPerSection($iblockId){
         // unlink($filename);
     }
 ```
+### Если сайт упал с ошибкой
+Bitrix\Main\DB\SqlQueryException]
+Mysql query error: (1271) Illegal mix of collations for operation 'UNION' (400)
+
+SEL ECT NULL AS SITE_ID, NAME, VALUE
+FR OM b_option
+WHERE MODULE_ID = 'main'
+UNION
+SEL ECT SITE_ID, NAME, VALUE
+FR OM b_option_site
+WH ERE MODULE_ID = 'main'
+```sql
+ALTER TABLE b_option_site CONVERT TO CHARACTER SET utf8 COLLATE utf8_unicode_ci;
+```
