@@ -4,6 +4,21 @@ Welcome to the bx-usefull wiki!
 $res_dump = print_r ($event, 1);
 Bitrix\Main\Diag\Debug::writeToFile(date('d.m H:i:s')." Log description" . $res_dump, "", "bitrix/log".date('d.m').".txt");
 ```
+### Get users that belongs to different usergroups
+```php
+$result = \Bitrix\Main\UserGroupTable::getList(array(
+    'filter' => array('GROUP_ID'=>17, '!GROUP_ID'=> 28, 'USER.ACTIVE'=>'Y'),
+    'select' => array('USER_ID','NAME'=>'USER.NAME','LAST_NAME'=>'USER.LAST_NAME'), 
+    'order' => array('USER.ID'=>'DESC'), 
+));
+$count = 0;
+while ($arGroup = $result->fetch()) 
+{
+	$count++;
+}
+print_r($count);
+```
+
 ### Get Iblock Id by Code
 ```php
 function getIBlockIdByCode($sIBlockCode, $bRefreshCache = false)
