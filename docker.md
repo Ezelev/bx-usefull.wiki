@@ -5,6 +5,10 @@
 
 `docker-compose up -d`
 
-# Get into container bash
+# get into container bash
 
 `docker exec -it <mycontainer> bash`
+
+# list all docker container
+
+docker ps -a
