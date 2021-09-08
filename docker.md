@@ -5,12 +5,18 @@ sudo systemctl restart docker
 
 # docker compose
 
-`docker-compose up -d`
+```shell
+docker-compose up -d
+```
 
 # get into container bash
 
-`docker exec -it <mycontainer> bash`
+```shell
+docker exec -it <mycontainer> bash
+```
 
 # list all docker container
 
-`docker ps -a`
+```shell
+docker ps -a
+```
