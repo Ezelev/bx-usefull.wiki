@@ -1,7 +1,7 @@
 # docker restart
-```bash 
+```shell
 sudo systemctl restart docker
-`
+```
 
 # docker compose
 
