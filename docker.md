@@ -20,3 +20,15 @@ docker exec -it <mycontainer> bash
 ```shell
 docker ps -a
 ```
+
+# delete all containers and volumes
+
+```shell
+docker rm -vf $(docker ps -aq)
+```
+
+# delete all images
+
+```shell
+docker rmi -f $(docker images -aq)
+```
