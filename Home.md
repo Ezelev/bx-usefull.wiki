@@ -133,3 +133,15 @@ WH ERE MODULE_ID = 'main'
 ```sql
 ALTER TABLE b_option_site CONVERT TO CHARACTER SET utf8 COLLATE utf8_unicode_ci;
 ```
+### Если сайт без https не грузит внешние ресурсы (request has been blocked; the content must be served over HTTPS)
+# В dbconn.php
+```php
+$_SERVER['SERVER_PORT'] = 443;
+```
+# В settings.php
+```php
+'https_request' =>
+  array(
+        "value" => true
+  ),
+```
